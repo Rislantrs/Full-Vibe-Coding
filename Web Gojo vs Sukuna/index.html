@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUDAS - Battle of Legends</title>
+    <meta name="description" content="Experience Judas with an epic battle theme">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Energy Lines Effect -->
+    <div class="energy-lines"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-text">JUDAS</span>
+                <span class="logo-subtitle">Battle of Legends</span>
+            </div>
+        </header>
+
+        <!-- Battle Arena -->
+        <section class="battle-arena">
+            <!-- Left Fighter - Sukuna Style -->
+            <div class="fighter fighter-left" id="fighter-left">
+                <div class="fighter-aura aura-curse"></div>
+                <div class="fighter-image">
+                    <img src="assets/sukuna.png" alt="King of Curses">
+                </div>
+                <div class="fighter-info">
+                    <h2 class="fighter-name curse-text">KING OF CURSES</h2>
+                    <p class="fighter-title">The Strongest Curse</p>
+                </div>
+                <div class="power-bar">
+                    <div class="power-fill curse-power" id="curse-power"></div>
+                </div>
+            </div>
+
+            <!-- Center - Music Player -->
+            <div class="music-player-container">
+                <div class="versus-badge">
+                    <span>VS</span>
+                </div>
+
+                <div class="music-player">
+                    <div class="album-art">
+                        <img src="assets/battle-bg.png" alt="Battle">
+                        <div class="album-glow"></div>
+                        <div class="vinyl-effect" id="vinyl"></div>
+                    </div>
+
+                    <div class="song-info">
+                        <h1 class="song-title">JUDAS</h1>
+                        <p class="song-artist">Lady Gaga</p>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress" id="progress"></div>
+                            <div class="progress-handle" id="progress-handle"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="current-time">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="control-btn" id="shuffle-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="prev-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn play-btn" id="play-btn">
+                            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="next-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="repeat-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="volume-container">
+                        <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                        </svg>
+                        <div class="volume-bar" id="volume-bar">
+                            <div class="volume-level" id="volume-level"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Fighter - Gojo Style -->
+            <div class="fighter fighter-right" id="fighter-right">
+                <div class="fighter-aura aura-infinity"></div>
+                <div class="fighter-image">
+                    <img src="assets/gojo.png" alt="The Strongest">
+                </div>
+                <div class="fighter-info">
+                    <h2 class="fighter-name infinity-text">THE STRONGEST</h2>
+                    <p class="fighter-title">Limitless Sorcerer</p>
+                </div>
+                <div class="power-bar">
+                    <div class="power-fill infinity-power" id="infinity-power"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lyrics Section -->
+        <section class="lyrics-section">
+            <div class="lyrics-container">
+                <div class="lyrics-header">
+                    <h2>LYRICS</h2>
+                    <div class="lyrics-divider"></div>
+                </div>
+                <div class="lyrics-content" id="lyrics-content">
+                    <p class="lyrics-line" data-time="3">Oh, whoa-whoa, oh-oh</p>
+                    <p class="lyrics-line" data-time="6">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="8">Oh-oh-oh-oh-oh</p>
+                    <p class="lyrics-line" data-time="11">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="13">Judas, Juda-ah-ah, Judas, Juda-ah-ah</p>
+                    <p class="lyrics-line" data-time="16">Judas, Juda-ah-ah, Judas, Gaga</p>
+                    <p class="lyrics-line" data-time="18">Judas, Juda-ah-ah, Judas, Juda-ah-ah</p>
+                    <p class="lyrics-line" data-time="21">Judas, Juda-ah-ah, Judas, Gaga</p>
+                    <p class="lyrics-line" data-time="23">When he calls to me, I am ready</p>
+                    <p class="lyrics-line" data-time="26">I'll wash his feet with my hair if he needs</p>
+                    <p class="lyrics-line" data-time="28">Forgive him when his tongue lies through his brain</p>
+                    <p class="lyrics-line" data-time="33">Even after three times, he betrays me</p>
+                    <p class="lyrics-line" data-time="36">Ah-ah, ah-ah-ah-ah, ah-ah, ah-ah-ah-ah</p>
+                    <p class="lyrics-line" data-time="41">I'll bring him down, bring him down, down</p>
+                    <p class="lyrics-line" data-time="43">Ah-ah, ah-ah-ah-ah, ah-ah, ah-ah-ah-ah</p>
+                    <p class="lyrics-line" data-time="48">A king with no crown, king with no crown</p>
+                    <p class="lyrics-line" data-time="50">I'm just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="54">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="57">I'm just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="62">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="64">Oh, whoa-whoa, oh-oh</p>
+                    <p class="lyrics-line" data-time="66">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="69">Oh-oh-oh-oh-oh</p>
+                    <p class="lyrics-line" data-time="71">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="74">Judas, Juda-ah-ah, Judas, Juda-ah-ah</p>
+                    <p class="lyrics-line" data-time="76">Judas, Juda-ah-ah, Judas, Gaga</p>
+                    <p class="lyrics-line" data-time="79">I couldn't love a man so purely</p>
+                    <p class="lyrics-line" data-time="83">Even prophets forgave his goofy way</p>
+                    <p class="lyrics-line" data-time="85">I've learned love is like a brick, you can</p>
+                    <p class="lyrics-line" data-time="90">Build a house or sink a dead body</p>
+                    <p class="lyrics-line" data-time="93">Ah-ah, ah-ah-ah-ah, ah-ah, ah-ah-ah-ah</p>
+                    <p class="lyrics-line" data-time="98">I'll bring him down, bring him down, down</p>
+                    <p class="lyrics-line" data-time="100">Ah-ah, ah-ah-ah-ah, ah-ah, ah-ah-ah-ah</p>
+                    <p class="lyrics-line" data-time="105">A king with no crown, king with no crown</p>
+                    <p class="lyrics-line" data-time="107">I'm just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="111">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="114">I'm just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="119">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="121">Oh, whoa-whoa, oh-oh</p>
+                    <p class="lyrics-line" data-time="124">I'm in love with Juda-as, Juda-as</p>
+                    <p class="lyrics-line" data-time="126">Oh-oh-oh-oh-oh</p>
+                    <p class="lyrics-line" data-time="129">I'm in love with Juda-as, Juda-as</p>
+                    <p class="lyrics-line" data-time="131">Ew</p>
+                    <p class="lyrics-line" data-time="133">In the most Biblical sense, I am beyond repentance</p>
+                    <p class="lyrics-line" data-time="137">Fame hooker, prostitute, wench vomits her mind</p>
+                    <p class="lyrics-line" data-time="141">But in the cultural sense, I just speak in future tense</p>
+                    <p class="lyrics-line" data-time="146">Judas, kiss me if offensed, or wear ear condom next time</p>
+                    <p class="lyrics-line" data-time="150">I wanna love you</p>
+                    <p class="lyrics-line" data-time="152">But something's pulling me away from you</p>
+                    <p class="lyrics-line" data-time="155">Jesus is my virtue</p>
+                    <p class="lyrics-line" data-time="157">And Judas is the demon I cling to</p>
+                    <p class="lyrics-line" data-time="160">I cling to</p>
+                    <p class="lyrics-line" data-time="162">Just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="166">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="169">I'm just a Holy Fool, oh, baby, it's so cruel</p>
+                    <p class="lyrics-line" data-time="174">But I'm still in love with Judas, baby</p>
+                    <p class="lyrics-line" data-time="176">Oh, whoa-whoa, oh-oh</p>
+                    <p class="lyrics-line" data-time="178">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="181">Oh-oh-oh-oh-oh</p>
+                    <p class="lyrics-line" data-time="183">I'm in love with Judas, Judas</p>
+                    <p class="lyrics-line" data-time="186">Judas, Juda-ah-ah, Judas, Juda-ah-ah</p>
+                    <p class="lyrics-line" data-time="188">Judas, Juda-ah-ah, Judas, Gaga</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Battle Stats -->
+        <section class="battle-stats">
+            <div class="stat-card curse-card">
+                <div class="stat-icon">👹</div>
+                <div class="stat-info">
+                    <span class="stat-label">Curse Power</span>
+                    <span class="stat-value" id="curse-stat">0%</span>
+                </div>
+            </div>
+            <div class="stat-card center-card">
+                <div class="stat-icon">⚔️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Battle Intensity</span>
+                    <span class="stat-value" id="intensity-stat">READY</span>
+                </div>
+            </div>
+            <div class="stat-card infinity-card">
+                <div class="stat-icon">♾️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Infinity Power</span>
+                    <span class="stat-value" id="infinity-stat">0%</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio" src="assets/wwd.mp3juice.blog - Lady Gaga - Judas (320 KBps) (1).mp3" preload="auto"></audio>
+
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>
